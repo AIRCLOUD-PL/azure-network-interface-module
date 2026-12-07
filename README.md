@@ -4,7 +4,7 @@
 
 # azure-network-interface-module
 
-**Azure Network Interface Terraform module — parameterised, azurerm 4.x, CI-validated.**
+**Azure Network Interface Terraform module — parameterised, azurerm 5.x, CI-validated.**
 
 [![CI](https://github.com/AIRCLOUD-PL/azure-network-interface-module/actions/workflows/ci.yml/badge.svg)](https://github.com/AIRCLOUD-PL/azure-network-interface-module/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -27,7 +27,7 @@ Pin the module to a release tag:
 
 ```hcl
 module "network_interface" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-network-interface-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-network-interface-module.git?ref=v2.0.0"
 
   # required inputs
   environment              = "..."
@@ -43,7 +43,7 @@ All inputs and outputs are listed in the generated reference below ([Inputs](#in
 
 ```hcl
 module "network_interface" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-network-interface-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-network-interface-module.git?ref=v2.0.0"
 
   name                = "nic-prod-westeu-001"
   location            = "westeurope"
@@ -66,7 +66,7 @@ module "network_interface" {
 
 ```hcl
 module "network_interface" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-network-interface-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-network-interface-module.git?ref=v2.0.0"
 
   name                = "nic-prod-westeu-001"
   location            = "westeurope"
@@ -91,11 +91,11 @@ module "network_interface" {
 
 ## Version
 
-Current version: **v1.0.0**
+Current version: **v2.0.0**
 
 Always specify a version when using this module:
 ```hcl
-source = "git::https://github.com/AIRCLOUD-PL/azure-network-interface-module.git?ref=v1.0.0"
+source = "git::https://github.com/AIRCLOUD-PL/azure-network-interface-module.git?ref=v2.0.0"
 ```
 
 ## License
@@ -108,15 +108,15 @@ MIT
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 5.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | 4.81.0 |
+| ---- | ------- |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 5.0 |
 
 ## Modules
 
@@ -125,7 +125,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [azurerm_network_interface.main](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_interface) | resource |
 | [azurerm_network_interface_application_security_group_association.main](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_interface_application_security_group_association) | resource |
 | [azurerm_network_interface_backend_address_pool_association.main](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_interface_backend_address_pool_association) | resource |
@@ -139,7 +139,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_additional_ip_configurations"></a> [additional\_ip\_configurations](#input\_additional\_ip\_configurations) | List of additional IP configurations | <pre>list(object({<br/>    name                          = string<br/>    subnet_id                     = string<br/>    private_ip_address_allocation = string<br/>    private_ip_address            = optional(string)<br/>    public_ip_address_id          = optional(string)<br/>  }))</pre> | `[]` | no |
 | <a name="input_application_security_group_ids"></a> [application\_security\_group\_ids](#input\_application\_security\_group\_ids) | List of Application Security Group IDs to associate with the NIC | `list(string)` | `[]` | no |
 | <a name="input_backend_address_pool_ids"></a> [backend\_address\_pool\_ids](#input\_backend\_address\_pool\_ids) | List of Backend Address Pool IDs for Load Balancer integration | `list(string)` | `[]` | no |
@@ -162,7 +162,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_applied_dns_servers"></a> [applied\_dns\_servers](#output\_applied\_dns\_servers) | Applied DNS servers |
 | <a name="output_id"></a> [id](#output\_id) | ID of the network interface |
 | <a name="output_internal_domain_name_suffix"></a> [internal\_domain\_name\_suffix](#output\_internal\_domain\_name\_suffix) | Internal domain name suffix |
